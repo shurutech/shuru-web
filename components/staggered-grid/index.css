@@ -1,0 +1,148 @@
+.staggered-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.staggered-grid-wrapper {
+  max-width: 80%;
+}
+
+.staggered-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+/* Row 1: first card wider */
+.staggered-item:nth-child(1) {
+  grid-column: span 2;
+}
+
+.staggered-item:nth-child(4) {
+  grid-column: span 2;
+}
+
+/* Row 2: middle card wider */
+.staggered-item:nth-child(5) {
+  grid-column: span 2;
+}
+
+/* Card styling */
+.staggered-item {
+  position: relative;
+  display: block;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  height: 220px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  text-decoration: none;
+  color: white;
+}
+
+.staggered-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.staggered-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark overlay */
+.staggered-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* Text */
+.staggered-content {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.staggered-content h3 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.staggered-content p {
+  font-size: 1.05rem;
+  color: #ddd;
+  margin: 0;
+}
+
+/* View all button */
+.view-all {
+  text-align: center;
+  margin: 32px 0;
+  display: flex;
+}
+
+.view-all a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  padding: 0.75rem 2rem;
+  background: #0070f3;
+  color: white;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.view-all a:hover {
+  background: #005bb5;
+}
+
+.view-all a svg {
+  margin-left: 8px;
+}
+
+/* Mobile: 2 columns */
+@media (max-width: 575px) {
+  .staggered-row {
+    grid-template-columns: 1fr;
+  }
+
+  .staggered-item {
+    grid-column: auto !important;
+  }
+
+  .staggered-content h3 {
+    font-size: 20px;
+  }
+
+  .staggered-content p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 990px) {
+  .staggered-content h3 {
+    font-size: 16px;
+  }
+
+  .staggered-content p {
+    font-size: 14px;
+  }
+}

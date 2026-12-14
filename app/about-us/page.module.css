@@ -1,0 +1,101 @@
+.about {
+  /* Colors */
+  --color-text-dark: var(--global-title-color-dark);
+
+  /* Layout widths */
+  --container-wide: 70%;
+  --container-medium: 85%;
+  --container-narrow: 90%;
+
+  /* Spacing */
+  --space-sm: 1rem;
+  --space-md: 2rem;
+
+  /* Grid gap */
+  --gap-md: 16px;
+
+  /* text size */
+  --title: var(--global-title);
+}
+
+/* ------------------------------
+   Testimonials Section
+   ------------------------------ */
+.testimonials {
+  width: 100%;
+}
+
+.testimonialHeader {
+  font-size: var(--title);
+  width: fit-content;
+  margin: var(--space-md) auto;
+  color: var(--color-text-dark);
+  text-align: center;
+}
+
+.testimonialCards {
+  display: grid;
+  margin: 0 auto var(--space-md) auto;
+  width: var(--container-wide);
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-md);
+}
+
+/* =========================================================
+   Media Queries
+   ========================================================= */
+
+/* --- Small screens: up to 575px --- */
+@media (max-width: 575px) {
+  .testimonialCards {
+    grid-template-columns: 1fr 1fr;
+    width: var(--container-narrow);
+    margin: auto;
+  }
+
+  .testimonials {
+    margin-bottom: var(--space-md);
+  }
+
+  .testimonialHeader {
+    padding: var(--space-sm);
+    width: fit-content;
+    margin: var(--space-md) auto;
+    text-align: center;
+    color: var(--color-text-dark);
+  }
+}
+
+/* --- Small-Medium screens: 576px to 768px --- */
+@media (min-width: 576px) and (max-width: 768px) {
+  .testimonialCards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .testimonialCards {
+    width: var(--container-narrow);
+    margin: auto;
+  }
+
+  .testimonials {
+    margin-bottom: var(--space-md);
+  }
+}
+
+/* --- Medium-Large screens: 769px to 1199px --- */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .testimonialCards {
+    width: var(--container-medium);
+  }
+}
+
+/* --- Extra small screens: up to 479px --- */
+@media (max-width: 479px) {
+  .testimonialCards {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonials {
+    margin-bottom: var(--space-md);
+  }
+}

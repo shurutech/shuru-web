@@ -1,0 +1,147 @@
+.root {
+  --section-bg: #f7f8fb;
+  --base: #ffffff;
+  --ink: #111827;
+  --muted: #6b7280;
+  --blue: #1f57d6;
+  --title-color: var(--global-title-color-dark);
+  --desc-color: var(--global-text-desc-color-dark);
+
+  --container: 1180px;
+
+  --icon-size: 64px;
+  --badge: 144px;
+  --badge-ring: #eff3f8;
+  --badge-inset: #f9fbff;
+
+  --title-size: var(--global-title);
+  --card-title: var(--global-sub-title);
+  --blurb: var(--global-text-m);
+}
+
+.root {
+  background: var(--section-bg);
+  padding: 48px 0;
+}
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  color: var(--global-title-color-dark);
+  font-weight: 900;
+  font-size: var(--title-size);
+  line-height: 1.15;
+}
+
+/* Grid: 3 across, 2 rows */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 28px;
+  margin-top: 1rem;
+}
+
+/* Card */
+.card {
+  background: var(--section-bg);
+  border-radius: 16px;
+  padding: 32px 18px 28px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+/* Icon badge */
+.badge {
+  width: var(--badge);
+  height: var(--badge);
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.icon :global(svg) {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  stroke-width: 1.1;
+  color: var(--blue);
+}
+
+/* Text */
+.cardTitle {
+  margin: 8px 0 8px;
+  font-weight: 500;
+  font-size: var(--card-title);
+  color: #111111;
+}
+.blurb {
+  margin: 0 auto;
+  max-width: 34ch;
+  color: var(--desc-color);
+  font-size: var(--blurb);
+  line-height: 1.7;
+}
+
+.blockSubtitle {
+  margin: 3rem auto 3rem auto;
+  max-width: 900px;
+  text-align: center;
+  color: var(--desc-color);
+  font-size: var(--text-m);
+}
+
+/* Responsive */
+
+/* ≤ 480px */
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .badge {
+    width: 150px;
+    height: 150px;
+  }
+  .icon :global(svg) {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* 481px–767px */
+@media (min-width: 481px) and (max-width: 767px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .badge {
+    width: 156px;
+    height: 156px;
+  }
+}
+
+/* 768px–1199px */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 1200px–1399px */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .container {
+    max-width: 1180px;
+  }
+}
+
+/* ≥ 1400px */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1280px;
+  }
+}

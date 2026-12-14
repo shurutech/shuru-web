@@ -1,0 +1,229 @@
+.root {
+  --ink: #0f172a;
+  --muted: #4b5563;
+
+  /* warm panel gradient like your screenshot */
+  --panel-bg-start: #fbf3df;
+  --panel-bg-end: #f4e7cc;
+
+  --panel-pad-x: 50px;
+  --panel-pad-y: 50px;
+
+  --gap-col: 36px;
+  --gap-row: 20px;
+
+  --eyebrow-size: 16px;
+  --title-size: 36px;
+  --copy-size: 18px;
+
+  --divider: #282828;
+}
+
+.container {
+  max-width: 100vw;
+}
+
+.panel {
+  padding: var(--panel-pad-y) var(--panel-pad-x);
+}
+
+/* layout */
+.topGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--gap-col);
+  row-gap: var(--gap-row);
+  align-items: start;
+}
+
+/* left column */
+.eyebrow {
+  margin: 2px 0 10px 0;
+  color: var(--muted);
+  font-weight: 300;
+  font-size: var(--eyebrow-size);
+  letter-spacing: 0.06em;
+}
+.title {
+  margin: 0 0 20px 0;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-size: var(--title-size);
+  line-height: 1.15;
+  margin-left: 0;
+}
+
+/* right column */
+.copy {
+  margin: 0 0 14px 0;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: var(--copy-size);
+  line-height: 1.4;
+}
+
+/* stats live INSIDE the left column so they align with the heading inset */
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+}
+
+.stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 2px 0 4px;
+}
+.stat:nth-child(2) {
+  align-items: center;
+  text-align: center;
+}
+.stat:nth-child(3) {
+  align-items: center;
+  text-align: right;
+}
+
+/* vertical dividers between stats */
+.sep {
+  position: absolute;
+  right: 0;
+  top: 32%;
+  bottom: 32%;
+  width: 1px;
+  background: var(--divider);
+}
+
+.counter-box {
+  text-align: inherit;
+}
+.counter-title {
+  text-align: inherit;
+}
+
+/* ────────Responsive───────── */
+
+/* ≤ 480px */
+@media (max-width: 480px) {
+  .panel {
+    padding: 18px 14px;
+  }
+  .topGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .title {
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+  .copy {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .eyebrow {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    padding-top: 12px;
+    gap: 10px;
+  }
+  .stat {
+    align-items: center;
+    text-align: left;
+  }
+  .sep {
+    display: none;
+  }
+}
+
+/* 481px–767px */
+@media (min-width: 481px) and (max-width: 767px) {
+  .panel {
+    padding: 20px 18px;
+  }
+  .topGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .title {
+    font-size: 28px;
+    margin-bottom: 14px;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+  .copy {
+    font-size: 15px;
+  }
+  .eyebrow {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+
+  .stats {
+    padding-top: 14px;
+    gap: 12px;
+  }
+  .stat {
+    align-items: center;
+    text-align: left;
+  }
+  .sep {
+    display: none;
+  }
+}
+
+/* 768px–1199px */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .topGrid {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 28px;
+  }
+  .title {
+    font-size: 32px;
+  }
+  .copy {
+    font-size: 15px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat:nth-child(3) {
+    align-items: flex-start;
+  }
+}
+
+/* 1200px–1399px */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .topGrid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 36px;
+  }
+}
+
+/* ≥ 1400px */
+@media (min-width: 1400px) {
+  .topGrid {
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 40px;
+  }
+}

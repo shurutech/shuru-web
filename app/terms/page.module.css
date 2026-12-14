@@ -1,0 +1,72 @@
+.termsLink {
+  color: #154580;
+  text-decoration: underline;
+  font-weight: 500;
+}
+.termsNote {
+  background: #f0f2f5;
+  color: #222;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 24px 0;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(21, 69, 128, 0.04);
+}
+.subSectionHeading {
+  color: #154580;
+  font-size: 1.5rem;
+  font-weight: 00;
+  margin: 24px 0 8px 0;
+}
+
+.sectionHeading {
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin-bottom: 32px;
+  color: #020202;
+  text-align: left;
+  margin-left: 0;
+}
+
+.termsContentWrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.termsContainer {
+  max-width: 800px;
+  margin: 64px auto 0 auto;
+  padding: 48px 24px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(50, 36, 75, 0.08);
+}
+.heading {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: #020202;
+  text-align: left;
+  margin-left: 0;
+  letter-spacing: 1px;
+}
+.termsContent {
+  font-size: 1.08rem;
+  color: #222;
+  line-height: 1.7;
+}
+.termsContent h2 {
+  font-size: 1.2rem;
+  margin-top: 28px;
+  margin-bottom: 8px;
+  color: #0057ff;
+}
+.termsContent p {
+  margin-bottom: 16px;
+}
+.termsPageBg {
+  background: #fff;
+  min-height: 100vh;
+  padding-top: 120px;
+  width: 100%;
+}

@@ -1,0 +1,225 @@
+/* =================================================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   ================================================================= */
+
+.swiperContainer {
+  /* Typography Scale */
+  --text-xs: 12px;
+  --text-s: 13px;
+  --text-med: 14px;
+  --text-l: 16px;
+  --text-xl: 17px;
+  --text-heading: 24px;
+
+  /* Color Palette */
+  --primary: #007bff;
+  --primary-hover: #005bbd;
+  --highlight: #ffcb4e;
+  --gray-100: #f5f5f5;
+  --gray-300: #cccccc;
+  --gray-500: #666666;
+  --gray-800: #333333;
+  --white: #ffffff;
+  --subtext-color: var(--global-text-desc-color-dark);
+  /* Layout Variables */
+  --spacing-xs: 4px;
+  --spacing-s: 8px;
+  --spacing-m: 12px;
+  --spacing-l: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 40px;
+}
+
+/* =================================================================
+   SWIPER CONTAINER
+   ================================================================= */
+
+.swiperContainer {
+  width: 100%;
+  position: relative;
+}
+
+.swiper {
+  width: 100%;
+  padding-bottom: var(--spacing-2xl); /* Space for pagination dots */
+}
+
+.swiperSlide {
+  height: auto;
+  padding-bottom: var(--spacing-l);
+}
+
+/* =================================================================
+   CARD COMPONENT
+   ================================================================= */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: var(--spacing-l);
+  background-color: var(--white);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  height: 100%;
+}
+
+.noHover {
+  cursor: default;
+}
+
+.imageContainer {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  margin-bottom: var(--spacing-m);
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.subtext {
+  color: var(--subtext-color);
+  font-size: var(--text-med) !important;
+  margin: var(--spacing-s) 0;
+  line-height: 1.4;
+}
+
+.title {
+  color: var(--gray-800);
+  font-size: var(--text-heading) !important;
+  font-weight: 600;
+  margin: var(--spacing-s) 0 0 0;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.iconContainer {
+  margin: 2rem 0;
+}
+
+.cardLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  height: 100%;
+}
+
+/* =================================================================
+   INTERACTIVE ELEMENTS (Hover / Touch)
+   ================================================================= */
+
+/* Hover effects (pointer-based devices) */
+@media (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card:hover .image {
+    transform: scale(1.05);
+  }
+
+  .card:hover .title {
+    color: var(--highlight) !important;
+  }
+
+  /* Disable hover effects if .noHover is present */
+  .noHover:hover,
+  .noHover:hover .image,
+  .noHover:hover .title {
+    transform: none !important;
+    color: inherit !important;
+  }
+}
+
+/* Touch device adjustments (disable hover) */
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+  }
+
+  .card:hover .image {
+    transform: none;
+  }
+
+  .card:hover .title {
+    color: var(--gray-800) !important;
+  }
+}
+
+/* =================================================================
+   SWIPER PAGINATION DOTS
+   ================================================================= */
+
+.swiper :global(.swiper-pagination) {
+  bottom: 10px !important;
+}
+
+.swiper :global(.swiper-pagination-bullet) {
+  background-color: var(--gray-300);
+  opacity: 0.7;
+  width: 8px;
+  height: 8px;
+}
+
+.swiper :global(.swiper-pagination-bullet-active) {
+  background-color: var(--primary);
+  opacity: 1;
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - MOBILE (480px and below)
+   ================================================================= */
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--spacing-m);
+  }
+
+  .title {
+    font-size: var(--text-l);
+  }
+
+  .subtext {
+    font-size: var(--text-s);
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - MEDIUM SCREENS (481px to 990px)
+   ================================================================= */
+
+@media (min-width: 481px) and (max-width: 990px) {
+  .card {
+    padding: 14px;
+  }
+
+  .title {
+    font-size: var(--text-xl);
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - LARGE SCREENS (991px and above)
+   ================================================================= */
+
+@media (min-width: 991px) {
+  .card {
+    padding: 14px;
+  }
+
+  .title {
+    font-size: var(--text-xl);
+  }
+
+  .swiper {
+    padding-bottom: var(
+      --spacing-xl
+    ); /* Reduce padding when fewer pagination dots */
+  }
+}

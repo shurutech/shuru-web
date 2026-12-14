@@ -1,0 +1,44 @@
+.container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  /* Optimize for animations */
+  will-change: transform;
+}
+
+.track {
+  display: flex;
+  gap: 8px;
+  animation: scroll 90s linear infinite;
+  width: max-content;
+}
+
+.imageWrapper {
+  height: 400px;
+  width: auto;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.image {
+  height: 100%;
+  width: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  color-scheme: only light;
+}
+
+@media (max-width: 575px) {
+  .imageWrapper {
+    height: 280px;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

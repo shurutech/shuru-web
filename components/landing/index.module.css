@@ -1,0 +1,255 @@
+.content {
+  /* Typography Scale */
+  --text-xs: 12px;
+  --text-s: 14px;
+  --text-med: 16px;
+  --text-l: 18px;
+  --text-xl: 20px;
+  --text-heading-1: 64px;
+  --text-heading-2: 48px;
+  --text-heading-3: 32px;
+  --text-heading-4: 28px;
+
+  /* Color Palette */
+  --black: #000;
+  --white: #fff;
+  --gray: #4f4f4f;
+  --subtext-color: var(--global-sub-title-color-light);
+  --btn-bg: #154580;
+  --blue-light: #bad5f6;
+  --light-gray: #f9fafb;
+  --card-border: #e5e7eb;
+  --light-yellow: #fff8db;
+  --dark-yellow: #f59e0b;
+  --yellow-text: #92400e;
+  --yellow: #ffcb4f;
+  --overlay-dark: rgba(0, 0, 0, 0.65);
+
+  /* Layout Variables */
+  --w-full: 100%;
+  --w75: 70%;
+}
+
+/* Hero/Main Content Section */
+.content {
+  min-height: 50vh;
+  width: var(--w-full);
+  padding: 8rem 0;
+  margin-bottom: 1rem;
+
+  /* Layout */
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+
+  /* Effects */
+  position: relative;
+  overflow: hidden;
+  transform: translateY(2rem);
+}
+
+/* Overlay for image backgrounds */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--overlay-dark);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Content Wrapper */
+.wrapper {
+  width: var(--w75);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Left-aligned Content Container */
+.leftContent {
+  text-align: left;
+}
+
+/* Main Heading */
+.heading {
+  color: var(--white);
+  font-size: var(--text-heading-1);
+  margin-bottom: 0;
+  padding: 0;
+
+  /* Layout */
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+
+  /* Positioning */
+  position: relative;
+  z-index: 2;
+}
+
+/* Accent text within heading */
+.heading > p {
+  color: #ffcb4e;
+  margin: 0;
+}
+
+/* Body Text */
+.body {
+  color: var(--subtext-color);
+  font-size: var(--text-l);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  text-align: left;
+
+  /* Positioning */
+  position: relative;
+  z-index: 2;
+}
+
+/* =================================================================
+   INTERACTIVE ELEMENTS
+   ================================================================= */
+
+/* Call-to-Action Button */
+.cta {
+  background-color: #ffcb4e;
+  color: #2d3748;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 18px 40px;
+  border-radius: 50px;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+
+  /* Layout */
+  display: inline-block;
+  max-width: fit-content;
+  max-height: fit-content;
+  margin: 0;
+
+  /* Effects */
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  z-index: 2;
+}
+
+/* CTA Hover Effect (for devices with precise pointers) */
+@media (pointer: fine) {
+  .cta:hover {
+    background-color: #ffb70f;
+    scale: 1.01;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - TABLET (768px and below)
+   ================================================================= */
+
+@media (max-width: 768px) {
+  /* Adjust hero section for tablets */
+  .content {
+    padding: 6rem 0;
+  }
+
+  /* Stack heading elements vertically */
+  .heading {
+    font-size: var(--text-heading-2);
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Reduce body text size and add spacing */
+  .body {
+    font-size: var(--text-med);
+    margin-bottom: 2rem;
+  }
+
+  /* Smaller CTA button */
+  .cta {
+    padding: 15px 30px;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - MOBILE (575px and below)
+   ================================================================= */
+
+@media (max-width: 575px) {
+  /* Stack wrapper content vertically */
+  .wrapper {
+    width: 95%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Keep heading elements in a row */
+  .heading {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - MEDIUM SCREENS (481px to 990px)
+   ================================================================= */
+
+@media (min-width: 576px) and (max-width: 990px) {
+  /* Center content vertically */
+  .wrapper {
+    flex-direction: column;
+  }
+
+  /* Center body text */
+  .body {
+    text-align: left;
+  }
+
+  /* Center heading */
+  .heading {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - LARGE SCREENS (991px to 1199px)
+   ================================================================= */
+
+@media (min-width: 991px) and (max-width: 1199px) {
+  /* Similar layout to medium screens */
+  .wrapper {
+    flex-direction: column;
+  }
+
+  .body {
+    text-align: left;
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    margin: 0;
+  }
+}
+
+/* =================================================================
+   TOUCH DEVICE OPTIMIZATIONS
+   ================================================================= */
+
+/* Disable hover effects on touch devices */
+@media (hover: none) {
+  .cta:hover {
+    background-color: #ffcb4e;
+    scale: 1;
+  }
+}

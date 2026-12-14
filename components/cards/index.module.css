@@ -1,0 +1,395 @@
+/* -----------------------------------------------------------------
+  CSS CUSTOM PROPERTIES (VARIABLES)
+  ----------------------------------------------------------------- */
+
+.card {
+  /* Card Colors */
+  --card-testimonial-author-color: var(--global-title-color-dark);
+  --card-purple: var(--global-purple);
+  --card-white: var(--global-white);
+  --card-bg: var(--global-white);
+  --card-border: var(--global-card-border-light);
+  --card-title: var(--global-title-color-dark);
+  --card-desc-light: var(--global-text-desc-color-light);
+  --card-desc-dark: var(--global-text-desc-color-dark);
+  --card-btn-bg: var(--global-blue-light);
+  --card-btn-color: var(--global-blue);
+
+  /* Card Spacing & Radius */
+  --card-padding: 16px;
+  --card-radius: 20px;
+  --card-radius-mobile: 16px;
+  --card-radius-tablet: 18px;
+  --card-radius-compact: 12px;
+
+  /* Card Image Height */
+  --card-img-height: 240px;
+  --card-img-height-mobile: 160px;
+  --card-img-height-tablet: 180px;
+
+  /* Typography */
+  --card-title-size: var(--global-text-reg);
+  --card-title-size-mobile: var(--global-text-reg);
+  --card-desc-size: var(--global-desc);
+  --card-btn-size: var(--global-text-s);
+  --card-body: var(--global-body);
+}
+
+/* Card Container */
+
+.card {
+  background-color: #f4f6fb;
+  border: 1px solid var(--card-border);
+  cursor: pointer;
+  border-radius: var(--card-radius);
+  flex-direction: column;
+  min-height: auto;
+  padding: var(--card-padding);
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s;
+  display: flex;
+  position: relative;
+}
+
+.cardBgWhite {
+  background-color: #fff;
+}
+
+@media (pointer: fine) {
+  .card:hover {
+    box-shadow: 0 1px 12px rgba(0, 0, 0, 0.05);
+  }
+  .card:hover .cardImage {
+    transform: scale(1.03);
+  }
+}
+
+/* Card Content Container */
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* Image Wrapper */
+.imgWrapper {
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  position: relative;
+  height: var(--card-img-height);
+}
+
+/* Card Image */
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  display: block;
+}
+
+/* Card Text Elements */
+
+.companyName {
+  font-size: var(--card-title-size);
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: var(--card-title);
+  letter-spacing: -0.01em;
+}
+
+.companyDesc {
+  font-size: var(--card-desc-size);
+  color: var(--card-desc-dark);
+  margin: 0 0 24px 0;
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
+/* Read More Button */
+
+.readMore {
+  color: #212121;
+  border: 1px solid var(--card-border);
+  /*background-color: var(--card-btn-bg);*/
+  /*color: var(--card-btn-color);*/
+  font-size: var(--card-btn-size);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  text-align: center;
+  align-self: flex-start;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@media (pointer: fine) {
+  .readMore:hover {
+    color: var(--card-bg);
+    background-color: var(--card-btn-color);
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN
+   ================================================================= */
+
+/* -----------------------------------------------------------------
+   MEDIA QUERIES
+   ----------------------------------------------------------------- */
+
+/* Mobile: up to 575px */
+@media (max-width: 575px) {
+  .card {
+    padding: var(--card-padding);
+    border-radius: var(--card-radius-mobile);
+  }
+  .cardImage {
+    height: 100%;
+  }
+  .imgWrapper {
+    height: var(--card-img-height-mobile);
+  }
+  .companyName {
+    font-size: var(--card-title-size-mobile);
+  }
+  .companyDesc {
+    font-size: var(--card-desc-size);
+  }
+}
+
+/* Tablet: 576px to 990px */
+@media (min-width: 576px) and (max-width: 990px) {
+  .card {
+    padding: var(--card-padding);
+    border-radius: var(--card-radius-tablet);
+  }
+  .cardImage {
+    height: 100%;
+  }
+  .imgWrapper {
+    height: var(--card-img-height-tablet);
+  }
+  .companyName {
+    font-size: var(--card-title-size-mobile);
+  }
+  .companyDesc {
+    font-size: var(--card-desc-size);
+  }
+}
+
+/* Large screens: 991px to 1199px */
+@media (min-width: 991px) and (max-width: 1199px) {
+  .card {
+    padding: var(--card-padding);
+    border-radius: var(--card-radius);
+  }
+  .cardImage {
+    height: 100%;
+  }
+  .imgWrapper {
+    height: var(--card-img-height-tablet);
+  }
+  .companyName {
+    font-size: var(--card-title-size-mobile);
+  }
+  .companyDesc {
+    font-size: var(--card-desc-size);
+  }
+}
+
+/* =================================================================
+   VARIANT STYLES
+   ================================================================= */
+.compact {
+  padding: 8px;
+  border-radius: 12px;
+}
+
+/* Dark Variant */
+.dark {
+  background-color: var(--card-purple);
+  border: none;
+}
+
+.dark .companyName {
+  color: var(--card-white);
+}
+
+.dark .companyDesc {
+  color: var(--card-desc-light);
+}
+
+/* =================================================================
+   TESTIMONIAL VARIANT
+   ================================================================= */
+
+.testimonial {
+  border: none;
+  padding: 32px;
+  min-height: auto;
+  text-align: left;
+  border: 1px #e8e8e8 solid;
+}
+
+.testimonial:hover {
+  transform: none;
+  box-shadow: none;
+  cursor: default;
+}
+
+.testimonialContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 8px;
+}
+
+/* Role/Title at top */
+.testimonialRole {
+  font-size: var(--card-desc-size);
+  font-weight: 500;
+  color: var(--card-btn-color);
+  margin: 0;
+  text-transform: none;
+}
+
+/* Author Name */
+.testimonialName {
+  font-size: var(--card-title-size);
+  font-weight: 700;
+  color: var(--card-testimonial-author-color);
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+/* Testimonial Text */
+.testimonialText {
+  font-size: var(--card-body);
+  line-height: 1.6;
+  color: var(--card-desc-dark);
+  margin: 0 0 8px 0;
+}
+
+/* Footer with quote icon and rating */
+.testimonialFooter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+}
+
+/* Rating Section */
+.ratingSection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Rating Stars */
+.rating {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.starFilled {
+  color: #fbbf24;
+}
+
+.starEmpty {
+  color: #d1d5db;
+}
+
+/* Testimonial Responsive Design */
+@media (max-width: 575px) {
+  .testimonial {
+    padding: 24px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 990px) {
+  .testimonial {
+    padding: 28px;
+  }
+}
+
+/* =================================================================
+   JOBS VARIANT
+   ================================================================= */
+
+.jobs {
+  border: 0;
+  border-radius: 0;
+}
+
+.jobCard {
+  display: grid;
+  grid-template-columns: 10fr 1fr;
+  place-items: center end;
+  justify-items: start;
+}
+
+@media (pointer: fine) {
+  .jobs:hover {
+    transition: all 0.2s ease-in-out;
+  }
+}
+
+.jobLocation {
+  display: flex;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  color: var(--global-text-desc-color-dark);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.jobLocation > span {
+  margin-left: 0.5rem;
+}
+
+.jobCardLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  height: 100%;
+}
+
+.jobTitle {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-sm) 0;
+  line-height: 1.4;
+}
+
+.jobCardFooter {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: row;
+}
+
+.jobExperience {
+  font-size: var(--card-btn-size);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--card-btn-bg);
+  color: var(--card-btn-color);
+}

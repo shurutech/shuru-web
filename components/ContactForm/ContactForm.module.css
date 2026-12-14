@@ -1,0 +1,174 @@
+.form {
+  /* Shuru palette */
+  --brand-teal: #15cace;
+  --brand-yellow: #ffcb4f;
+  --brand-black: #000000;
+  --brand-navy: #154580;
+  --brand-gray: #dbdbdb;
+  --brand-light: #f7f7f7;
+  --brand-white: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 0;
+  box-sizing: border-box;
+}
+
+.formRow {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .form {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .formRow {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Keep country code and phone in same row on mobile if preferred */
+  .formRow:has(.select) {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .formRow:has(.select) .select {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .formRow:has(.select) .input {
+    flex: 2;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .form {
+    padding: 12px;
+  }
+
+  /* Stack country code and phone vertically on very small screens */
+  .formRow:has(.select) {
+    flex-direction: column;
+  }
+
+  .tnc {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .formRow:has(.select) .select,
+  .formRow:has(.select) .input {
+    flex: none;
+  }
+}
+
+.input,
+.select,
+.textarea {
+  font-family: Poppins, Arial, Helvetica, sans-serif;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+  background: #f8f8fa;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+/* Mobile input adjustments */
+@media (max-width: 768px) {
+  .input,
+  .select,
+  .textarea {
+    padding: 14px 16px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: #32244b;
+  box-shadow: 0 0 0 2px rgba(50, 36, 75, 0.1);
+}
+
+.textarea {
+  min-height: 80px;
+  resize: none;
+  font-family: inherit;
+}
+
+/* Mobile textarea adjustments */
+@media (max-width: 768px) {
+  .textarea {
+    min-height: 100px;
+  }
+}
+
+.submitBtn {
+  background: var(--brand-navy);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 0;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: #003bb5;
+}
+
+.submitBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Mobile button adjustments */
+@media (max-width: 768px) {
+  .submitBtn {
+    padding: 16px 0;
+    font-size: 1.05rem;
+    margin-top: 12px;
+  }
+}
+
+.terms {
+  font-size: 0.95rem;
+  color: #888;
+  margin-top: 12px;
+  line-height: 1.4;
+}
+
+.terms a {
+  color: #32244b;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+/* Mobile terms adjustments */
+@media (max-width: 768px) {
+  .terms {
+    font-size: 0.9rem;
+    text-align: center;
+  }
+}

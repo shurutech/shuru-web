@@ -1,0 +1,201 @@
+/* =================================================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   ================================================================= */
+
+.main {
+  /* Typography Scale */
+  --text-xs: 12px;
+  --text-s: 14px;
+  --text-med: 16px;
+  --text-l: 18px;
+  --text-xl: 20px;
+  --text-heading-1: 3rem;
+  --text-heading-2: 36px;
+  --text-heading-3: 28px;
+
+  /* Color Palette */
+  --primary: #144580;
+  --primary-hover: #2862a8;
+  --gray-bg: #f0f0f0;
+  --white: #fff;
+
+  /* Layout Variables */
+  --w-full: 100%;
+  --spacing-xs: 4px;
+  --spacing-s: 8px;
+  --spacing-m: 16px;
+  --spacing-l: 32px;
+  --spacing-xl: 48px;
+}
+
+/* =================================================================
+   MAIN CONTENT LAYOUT
+   ================================================================= */
+
+.main {
+  width: var(--w-full);
+  background-color: var(--gray-bg);
+  padding: var(--spacing-m) 0;
+}
+
+.card-grid-wrapper {
+  max-width: 95%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-grid-header {
+  font-size: var(--text-heading-1);
+  font-weight: 800;
+  text-align: center;
+  color: #323232;
+}
+
+/* =================================================================
+   GRID LAYOUT & CARDS
+   ================================================================= */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-l);
+  padding: var(--spacing-l);
+}
+
+.grid-card {
+  padding: var(--spacing-m);
+}
+
+.grid-card-top-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--spacing-m);
+  padding: 1px;
+  border-radius: 128px;
+}
+
+.grid-card-header {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: var(--spacing-m);
+}
+
+.grid-card-body {
+  font-size: var(--text-med);
+}
+
+.grid-card-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--w-full);
+  margin-top: var(--spacing-m);
+}
+
+.grid-card-icon {
+  padding: var(--spacing-s);
+  background-color: var(--primary);
+  border-radius: 32px;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    transform 0.15s;
+}
+
+/* =================================================================
+   INTERACTIVE ELEMENTS
+   ================================================================= */
+
+/* Hover Effects (pointer-based devices only) */
+@media (pointer: fine) {
+  .grid-card-icon:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 4px 20px 0 hsla(213, 62%, 41%, 0.25);
+    transform: translateY(-2px) scale(1.05);
+    cursor: pointer;
+  }
+}
+
+/* Touch Device Optimizations (disable hover) */
+@media (hover: none) {
+  .grid-card-icon:hover {
+    background-color: var(--primary);
+    box-shadow: none;
+    transform: none;
+    cursor: default;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - MOBILE (575px and below)
+   ================================================================= */
+
+@media (max-width: 575px) {
+  .main {
+    --text-heading-1: 2.5rem;
+  }
+  .card-grid-header {
+    padding: 0 var(--spacing-m);
+  }
+
+  .card-grid-wrapper {
+    max-width: var(--w-full);
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-m);
+    padding: var(--spacing-s);
+  }
+
+  .grid-card {
+    padding: var(--spacing-s);
+  }
+
+  .grid-card-header {
+    font-size: var(--text-l);
+  }
+
+  .grid-card-body {
+    font-size: var(--text-s);
+  }
+
+  .grid-card-btn {
+    justify-content: flex-start;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - SMALL TABLETS (576px to 767px)
+   ================================================================= */
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .card-grid-wrapper {
+    max-width: 90%;
+  }
+
+  .cards-grid {
+    gap: var(--spacing-s);
+    padding: var(--spacing-xs);
+  }
+
+  .card-grid-header {
+    font-size: var(--text-heading-2);
+    margin-bottom: var(--spacing-m);
+  }
+
+  .grid-card {
+    padding: var(--spacing-xs);
+  }
+
+  .grid-card-header {
+    font-size: var(--text-xl);
+  }
+
+  .grid-card-body {
+    font-size: var(--text-s);
+  }
+}

@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* TYPOGRAPHY */
+  --global-text-xs: 0.5rem;
+  --global-text-s: 0.75rem;
+  --global-text-m: 1rem;
+  --global-text-reg: 1.25rem;
+  --global-text-l: 1.5rem;
+  --global-text-xl: 2rem;
+  --global-text-xxl: 2.5rem;
+
+  --global-title: 3rem;
+  --global-sub-title: 1.75rem;
+  --global-body: 0.9rem;
+  --global-desc: 0.8rem;
+
+  /* COLORS */
+  --global-title-color-light: #ffffff;
+  --global-title-color-dark: #303030;
+
+  --global-sub-title-color-light: #dddddd;
+  --global-sub-title-color-dark: #575757;
+
+  --global-text-body-color-light: #fff;
+  --global-text-body-color-dark: #2c2c2c;
+
+  --global-text-desc-color-light: #dddddd;
+  --global-text-desc-color-dark: #767676;
+
+  --global-card-border-light: #e5e7eb;
+  --global-card-border-dark: #303030;
+
+  --global-blue: #154580;
+  --global-blue-light: #bad5f6;
+
+  --global-purple: #291f3b;
+  --global-purple-dark: #1d152c;
+  --global-purple-light: #5d3ea6;
+  --global-purple-light-text: #b8b0c7ff;
+
+  --global-yellow: #ffcb4f;
+  --global-yellow-light: #ffecbe;
+
+  --global-green: #10b981;
+  --global-green-light: #e6f9f1;
+
+  --global-red: #ff0066;
+  --global-red-light: #ffe3ef;
+
+  --global-white: #ffffff;
+  --global-black: #000000;
+
+  --global-secondary-bg: #f4f6fb;
+
+  --global-gray-2: #e5e7eb;
+  --global-gray-3: #4c4d51;
+}
+
+body {
+  font-family:
+    "Poppins", "Geist", "Geist Sans", "Geist Mono", Arial, Helvetica, sans-serif;
+  --font-ibm-plex-sans: var(--font-body);
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+@keyframes shuru-text-sweep {
+  0%,
+  100% {
+    color: #1a9aae;
+  }
+  45% {
+    color: #ffc94d;
+  }
+  70% {
+    color: #ffffff;
+  }
+}
+
+.shuru-text-sweep {
+  animation: shuru-text-sweep 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shuru-text-sweep {
+    animation: none;
+    color: #ffc94d;
+  }
+}

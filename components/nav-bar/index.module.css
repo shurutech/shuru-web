@@ -1,0 +1,554 @@
+/* =================================================================
+   NAVBAR BASE STYLES
+   ================================================================= */
+.navbar,
+.sidebar {
+  --font-size-m: var(--global-text-m);
+}
+/* Main Navbar Container */
+.navbar {
+  width: 100%;
+  background-color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  /* 
+  Fixed positioning note:
+  Content flows under the navbar, so ensure any page starting 
+  directly with a heading looks good across all device sizes
+  */
+}
+
+/* Navbar Inner Container */
+.navbar-container {
+  width: 90%;
+  margin: 16px auto;
+  padding: 1rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =================================================================
+   LOGO STYLES
+   ================================================================= */
+
+/* Logo Container */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+/* Logo Image - Base Style */
+.navbar-logo img {
+  max-width: 100%;
+  height: auto;
+  width: 180px;
+}
+
+/* Logo Responsive Sizing */
+@media (max-width: 1200px) {
+  .navbar-logo img {
+    width: 140px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .navbar-logo img {
+    width: 110px;
+  }
+}
+
+@media (max-width: 575px) {
+  .navbar-logo img {
+    width: 90px;
+  }
+
+  .navbar-logo {
+    justify-content: center;
+  }
+}
+
+/* =================================================================
+   DESKTOP NAVIGATION
+   ================================================================= */
+
+/* Desktop Navigation Container */
+.navbar-nav-desktop {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Navigation Item Wrapper */
+.nav-item-wrapper {
+  position: relative;
+}
+
+/* Base Navigation Item */
+.nav-item {
+  color: #333;
+  font-size: var(--font-size-m);
+  font-weight: 500;
+  font-family: inherit;
+  text-decoration: none;
+  padding: 0.5rem 0;
+
+  /* Layout */
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  /* Reset button styles */
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  /* Positioning for pseudo-elements */
+  position: relative;
+}
+
+/* Hover Effect Navigation Item */
+.nav-item-hover {
+  transition: color 0.3s ease;
+}
+
+/* Underline Animation */
+.nav-item-hover::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #000;
+  transition: width 0.3s ease;
+}
+
+/* Hover States */
+.nav-item-hover:hover {
+  color: #000;
+}
+
+.nav-item-hover:hover::after {
+  width: 100%;
+}
+
+/* Active State - Show underline for current page */
+.nav-item-active::after {
+  width: 100% !important;
+  background-color: #000;
+}
+
+/* =================================================================
+   DROPDOWN MENU STYLES
+   ================================================================= */
+
+/* Dropdown Container */
+.nav-item-dropdown {
+  position: relative;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  padding: 0;
+  background-color: white;
+  z-index: 1001;
+}
+
+/* Dropdown Item */
+.dropdown-item {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: #333;
+  text-decoration: none;
+
+  /* Animation */
+  animation: slideInRight 0.3s ease forwards;
+  opacity: 0;
+  transform: translateX(20px);
+
+  /* Transitions */
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Dropdown Item Hover */
+.dropdown-item:hover {
+  background-color: #e5e5e5;
+  color: #000;
+}
+
+/* Dropdown Animation */
+@keyframes slideInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =================================================================
+   DESKTOP SOCIAL ICONS & CTA
+   ================================================================= */
+
+/* Social Icons Container */
+.navbar-social-desktop {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Social Icon Links */
+.navbar-social-desktop a {
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.navbar-social-desktop a:hover {
+  color: #000;
+}
+
+/* Call-to-Action Button */
+.cta-button {
+  background-color: #ffcb4e;
+  color: #2d3748;
+  font-size: var(--font-size-m);
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 50px;
+  text-decoration: none;
+  cursor: pointer;
+
+  /* Transitions */
+  transition: all 0.3s ease-in-out;
+}
+
+.cta-button:hover {
+  background-color: #ffb70f;
+}
+
+/* =================================================================
+   MOBILE MENU BUTTON
+   ================================================================= */
+
+/* Mobile Menu Toggle Button */
+.mobile-menu-button {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  color: #333;
+}
+
+/* =================================================================
+   SIDEBAR STYLES (MOBILE MENU)
+   ================================================================= */
+
+/* Sidebar Overlay (Background) */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+  display: none;
+}
+
+/* Sidebar Container */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background-color: white;
+  z-index: 1002;
+  overflow-y: auto;
+
+  /* Slide Animation */
+  transition: right 0.3s ease;
+}
+
+/* Sidebar Open State */
+.sidebar-open {
+  right: 0;
+}
+
+/* =================================================================
+   SIDEBAR HEADER
+   ================================================================= */
+
+/* Sidebar Header Container */
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+/* Sidebar Logo Container */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+}
+
+/* Sidebar Logo Image - Base */
+.sidebar-logo img {
+  max-width: 100%;
+  height: auto;
+  width: 140px;
+}
+
+/* Sidebar Logo Responsive Sizing */
+@media (max-width: 1024px) {
+  .sidebar-logo img {
+    width: 100px;
+  }
+}
+
+@media (max-width: 575px) {
+  .sidebar-logo img {
+    width: 80px;
+  }
+
+  .sidebar-logo {
+    justify-content: center;
+  }
+}
+
+/* Sidebar Close Button */
+.sidebar-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  color: #333;
+}
+
+/* =================================================================
+   SIDEBAR CONTENT & NAVIGATION
+   ================================================================= */
+
+/* Sidebar Content Container */
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 80px);
+  min-height: calc(100dvh - 80px); /* Dynamic viewport height for mobile */
+  padding: 0 1.5rem 2rem 1.5rem; /* Added bottom padding */
+  max-height: calc(100vh - 80px);
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+}
+
+/* Sidebar Navigation Container */
+.sidebar-nav {
+  padding: 2rem 0 1rem 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Sidebar Item Wrapper */
+.sidebar-item-wrapper {
+  margin-bottom: 1rem;
+}
+
+/* Special Styling for Contact Button in Sidebar */
+.sidebar-item-wrapper:has(.cta-button) {
+  margin-top: auto;
+  margin-bottom: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* Fallback for Browsers Without :has() Support */
+.sidebar-nav .sidebar-item-wrapper:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* Reset Margin for Non-Contact Button Items */
+.sidebar-nav .sidebar-item-wrapper:not(:last-child) {
+  margin-top: 0;
+}
+
+/* Sidebar Navigation Item */
+.sidebar-item {
+  width: 100%;
+  padding: 2px 0;
+  padding-left: 12px;
+  color: #333;
+  font-weight: 500;
+  font-size: inherit;
+  font-family: inherit;
+  text-decoration: none;
+
+  /* Layout */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* Reset Button Styles */
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  /* Left border for active state */
+  border-left: 3px solid transparent;
+  transition: border-color 0.3s ease;
+
+  /* Animation */
+  animation: slideInRightMobile 0.3s ease forwards;
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+/* Sidebar Active State - Show left border */
+.sidebar-item-active {
+  border-left-color: #000 !important;
+  font-weight: 600;
+}
+
+/* =================================================================
+   SIDEBAR DROPDOWN STYLES
+   ================================================================= */
+
+/* Sidebar Dropdown Menu */
+.sidebar-dropdown-menu {
+  padding-left: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* Sidebar Dropdown Item */
+.sidebar-dropdown-item {
+  display: block;
+  padding: 2px 0;
+  color: #666;
+  text-decoration: none;
+
+  /* Animation */
+  animation: slideInRightMobile 0.3s ease forwards;
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+/* =================================================================
+   SIDEBAR SOCIAL ICONS
+   ================================================================= */
+
+/* Sidebar Social Icons Container */
+.sidebar-social {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  border-top: 1px solid #e9ecef;
+  padding: 1rem 0;
+  margin-top: auto; /* Push to bottom of available space */
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+/* Sidebar Social Icon Links */
+.sidebar-social a {
+  color: #333;
+  padding: 0.5rem;
+}
+
+/* =================================================================
+   ANIMATIONS
+   ================================================================= */
+
+/* Mobile Sidebar Animation */
+@keyframes slideInRightMobile {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - MOBILE (1024px and below)
+   ================================================================= */
+@media (max-width: 1400px) {
+  /* Adjust container width for mobile */
+  .navbar-container {
+    width: 95%;
+  }
+
+  /* Reduce main navbar logo size on mobile */
+  .navbar-logo img {
+    height: 25px;
+    width: auto;
+  }
+
+  /* Hide desktop navigation and social icons */
+  .navbar-nav-desktop,
+  .navbar-social-desktop {
+    display: none;
+  }
+
+  /* Show mobile menu button and sidebar */
+  .mobile-menu-button {
+    display: block;
+  }
+
+  .sidebar-overlay {
+    display: block;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - DESKTOP (991px and above)
+   ================================================================= */
+
+@media (min-width: 1400px) {
+  /* Hide mobile menu elements */
+  .mobile-menu-button,
+  .sidebar,
+  .sidebar-overlay {
+    display: none;
+  }
+
+  /* Show desktop navigation and social icons */
+  .navbar-nav-desktop,
+  .navbar-social-desktop {
+    display: flex;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - TABLET (768px to 1200px)
+   ================================================================= */
+
+@media (min-width: 768px) and (max-width: 1200px) {
+  /* Maintain navbar width and reduce padding */
+  .navbar-container {
+    width: 95%;
+    padding: 4px 0;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - TABLET (upto 767px)
+   ================================================================= */
+
+@media (max-width: 767px) {
+  /* Maintain navbar width and reduce padding */
+  .navbar-container {
+    width: 95%;
+    padding: 0;
+  }
+}

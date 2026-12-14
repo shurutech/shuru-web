@@ -1,0 +1,139 @@
+/* =================================================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   ================================================================= */
+
+.main {
+  /* Typography Scale */
+  --text-heading-2: var(--global-title);
+  --text-heading-4: var(--global-text-xl);
+
+  /* Color Palette */
+  --title-color: var(--global-title-color-dark);
+  --yellow: var(--global-yellow);
+
+  /* Layout Variables */
+  --w-full: 100%;
+  --w75: 75%;
+}
+
+/* =================================================================
+   MAIN CONTENT SECTIONS
+   ================================================================= */
+
+/* Content Wrapper */
+.wrapper {
+  width: var(--w75);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Left-aligned Content Container */
+.leftContent {
+  text-align: left;
+}
+
+.gridContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+/* gridHeading/Placeholder Content */
+.gridHeading {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  color: var(--title-color);
+  font-size: var(--text-heading-2);
+  padding: 4rem 0;
+  text-align: center;
+  font-weight: 900;
+  z-index: 2;
+  overflow: visible;
+  max-width: fit-content;
+  margin: 0 auto;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* .gridHeading::before {
+  content: "";
+  border-right: 2rem solid var(--yellow);
+} */
+
+/* =================================================================
+   GRID LAYOUT & CARDS
+   ================================================================= */
+
+/* Grid Container */
+.grid {
+  width: 80%;
+  max-width: 1280px;
+  margin: 0 auto 4rem auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - MOBILE (575px and below)
+   ================================================================= */
+
+@media (max-width: 575px) {
+  /* Stack wrapper content vertically */
+  .wrapper {
+    width: 95%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gridHeading {
+    font-size: var(--text-heading-4);
+  }
+
+  /* Single column grid */
+  .grid {
+    max-width: 95%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - MEDIUM SCREENS (481px to 990px)
+   ================================================================= */
+
+@media (min-width: 576px) and (max-width: 990px) {
+  /* Center content vertically */
+  .wrapper {
+    flex-direction: column;
+  }
+
+  /* Center body text */
+
+  .grid {
+    max-width: 95%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+/* =================================================================
+   RESPONSIVE DESIGN - LARGE SCREENS (991px to 1199px)
+   ================================================================= */
+
+@media (min-width: 991px) and (max-width: 1199px) {
+  /* Similar layout to medium screens */
+  .wrapper {
+    flex-direction: column;
+  }
+
+  /* Two-column grid maintained */
+  .grid {
+    max-width: 95%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}

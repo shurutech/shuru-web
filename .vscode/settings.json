@@ -1,0 +1,7 @@
+{
+  "tailwindCSS.experimental.configFile": "tailwind.config.ts",
+  "tailwindCSS.colorDecorators": true,
+  "tailwindCSS.classFunctions": ["cn", "cva", "clsx"],
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore"
+}

@@ -1,0 +1,233 @@
+/* =========================================================
+   FOOTER BASE STYLES
+========================================================= */
+.footer {
+  --bg: var(--global-purple);
+  --bg-dark: var(--global-purple-dark);
+  --body-color: var(--global-text-body-color-light);
+  --gray: var(--global-text-desc-color-light);
+
+  --text-s: var(--global-text-s);
+  --text-m: var(--global-body);
+}
+
+.footer {
+  width: 100%;
+  background-color: var(--bg);
+  padding: 48px 0 0 0;
+  color: var(--body-color);
+}
+
+.footer-content {
+  width: 70%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 2fr 3fr 2fr;
+  gap: 32px;
+  padding: 0;
+}
+
+.footer-explore-links,
+.footer-contact-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-links-heading {
+  margin: 0;
+}
+
+.footer-bottom {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 32px;
+  padding: 32px 0;
+  color: var(--gray);
+  background-color: var(--bg-dark);
+}
+
+/* =========================================================
+   LOGO & TRADEMARK
+========================================================= */
+.logo-img {
+  margin: 16px 0 0 0;
+}
+
+.logo {
+  max-width: 100%;
+  height: auto;
+  width: 200px;
+}
+
+.footer-compliance-logos {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 80px;
+  width: 100%;
+}
+
+.footer-compliance-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--body-color);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.compliance-badge-img {
+  height: 80px;
+  width: auto;
+  display: block;
+}
+
+.tm {
+  margin: 0;
+  font-size: var(--text-s);
+}
+
+/* =========================================================
+   TEXT & LINKS
+========================================================= */
+
+.explore-items {
+  color: var(--gray);
+  margin: 8px 0;
+  font-size: var(--text-m);
+  text-decoration: none;
+}
+
+.explore-items > a {
+  text-decoration: none;
+  color: var(--body-color);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.mail-a {
+  text-decoration: underline;
+  color: var(--gray);
+  font-size: var(--text-m);
+  margin-left: 16px;
+}
+
+.explore-items:hover,
+.mail-a:hover {
+  color: var(--body-color);
+}
+
+/* =========================================================
+   MEDIA QUERIES
+========================================================= */
+
+/* ---------- Small screens (≤ 575px) ---------- */
+@media (max-width: 575px) {
+  .footer {
+    padding-top: 32px;
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0;
+    width: 90%;
+  }
+
+  .logo {
+    width: 150px;
+  }
+
+  .logo-img {
+    max-width: 100%;
+    margin: 32px 0 0 0;
+  }
+
+  .contact-item {
+    margin: 10px 0 0 0;
+  }
+
+  .footer-bottom {
+    padding: 16px 0;
+    text-align: center;
+  }
+
+  .tm {
+    padding: 8px 0;
+  }
+}
+
+/* ---------- Small-medium screens (576px – 767px) ---------- */
+@media (min-width: 576px) and (max-width: 767px) {
+  .logo-img {
+    max-width: 90%;
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 32px;
+    padding: 0;
+    width: 90%;
+  }
+
+  .contact-item {
+    margin: 10px 0 0 0;
+  }
+
+  .footer-bottom {
+    padding: 32px 0;
+    text-align: center;
+  }
+
+  .tm {
+    padding: 0 4px;
+  }
+}
+
+/* ---------- Medium screens (768px – 990px) ---------- */
+@media (min-width: 768px) and (max-width: 990px) {
+  .logo-img {
+    max-width: 90%;
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    padding: 0;
+    width: 90%;
+  }
+
+  .contact-item {
+    margin: 10px 0 0 0;
+  }
+
+  .footer-bottom {
+    padding: 32px 0;
+    text-align: center;
+  }
+
+  .tm {
+    padding: 0 4px;
+  }
+}
+
+/* ---------- Large screens (991px – 1200px) ---------- */
+@media (min-width: 991px) and (max-width: 1200px) {
+  .footer-content {
+    width: 90%;
+  }
+
+  .logo {
+    width: 200px;
+  }
+}

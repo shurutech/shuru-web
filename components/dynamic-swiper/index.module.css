@@ -1,0 +1,279 @@
+.wrap {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  /* vertically center left and right columns */
+  align-items: center;
+  justify-content: center;
+  margin: 70px 70px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.leftPanel {
+  background: #dae4f1;
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid rgba(6, 182, 164, 0.12);
+  box-shadow: 0 6px 20px rgba(6, 182, 164, 0.04);
+  /* height should follow content */
+  position: relative;
+  z-index: 2;
+  transform: translateX(18px);
+}
+
+.leftList {
+  list-style: none;
+  margin: 0;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* let the list grow/shrink with its content; keep overflow only if content is huge */
+  max-height: none;
+  overflow: visible;
+}
+
+/* mobile-only index (hidden by default on desktop) */
+.mobileIndex {
+  display: none;
+}
+
+.leftItem {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.leftItem:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.leftNumber {
+  color: #06b6a4;
+  font-weight: 700;
+  min-width: 44px;
+}
+
+.leftLabel {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.activeItem {
+  background: rgba(49, 55, 223, 0.131);
+  border-left: 4px solid #06b6a4;
+}
+
+.rightCard {
+  display: flex;
+  align-items: stretch;
+  /* remove manual push-down and instead create a slight horizontal overlap so it's
+       visually connected to the active left item */
+  margin-top: 0;
+  z-index: 1;
+  min-width: 0;
+}
+
+.cardInner {
+  background: #154580;
+  /* teal */
+  color: white;
+  border-radius: 12px;
+  padding: 48px 70px;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cardTitle {
+  font-size: 1.9rem;
+  margin: 0;
+  font-weight: 800;
+}
+
+.cardIcon {
+  margin-left: auto;
+  margin-bottom: 20px;
+  width: 100px;
+  height: 100px;
+}
+
+.cardIcon svg {
+  width: 100px;
+  height: 100px;
+  fill: rgba(255, 255, 255, 0.95);
+}
+
+.cardImage {
+  max-width: 120px;
+  border-radius: 8px;
+}
+
+.cardBody {
+  margin: 0;
+  /* max-width: 600px; */
+  line-height: 1.8;
+}
+
+.cardBullets {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardBulletItem {
+  position: relative;
+  padding-left: 22px;
+}
+
+.cardBulletItem::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 700;
+}
+
+.sectionHeader {
+  margin-bottom: 8px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #0f172a;
+  text-align: center;
+}
+
+.sectionSubtitle {
+  margin: 6px 0 0 0;
+  color: #374151;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .wrap {
+    grid-template-columns: 1fr;
+    margin: 32px 0;
+    padding: 0;
+  }
+
+  .leftPanel {
+    order: 1;
+    /* hide the full left list on small screens for cleaner UX */
+    display: none;
+  }
+
+  .rightCard {
+    order: 2;
+    /* remove the overlap on narrow screens */
+    transform: none;
+    margin-top: 0;
+  }
+
+  /* show the compact index at the top when present in the markup */
+  .mobileIndex {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 14px 0;
+    order: 0;
+    width: 100%;
+  }
+
+  .mobileIndexItem {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: #154580;
+    border: 1px solid rgba(6, 182, 164, 0.14);
+    appearance: none;
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(6, 182, 164, 0.08);
+  }
+
+  .mobileIndexLabel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -52%);
+    display: block;
+    line-height: 1;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings:
+      "lnum" 1,
+      "tnum" 1;
+    pointer-events: none;
+  }
+
+  .mobileIndexItem:hover {
+    box-shadow:
+      0 6px 20px rgba(6, 182, 164, 0.22),
+      0 0 18px rgba(255, 255, 255, 0.06) inset;
+    transform: scale(1.05);
+    color: #e0e0e0;
+  }
+
+  .mobileIndexItemActive {
+    box-shadow:
+      0 6px 20px rgba(6, 182, 164, 0.22),
+      0 0 18px rgba(255, 255, 255, 0.06) inset;
+    transform: none;
+    color: #e0e0e0;
+  }
+
+  .cardInner {
+    padding: 28px 20px;
+  }
+
+  .cardHeader {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cardTitle {
+    font-size: 1.6rem;
+  }
+
+  .cardIcon {
+    margin-left: 0;
+    margin-bottom: 0;
+    width: 84px;
+    height: 84px;
+  }
+
+  .cardIcon svg {
+    width: 84px;
+    height: 84px;
+  }
+
+  .sectionTitle {
+    font-size: 1.5rem;
+  }
+}
